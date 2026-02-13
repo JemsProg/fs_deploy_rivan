@@ -24,7 +24,7 @@ class paymentMethod(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     totalPrice = models.DecimalField(max_digits=10, decimal_places=2)
     isPaid = models.BooleanField(default=False)
-    paidAt = models.DateField(auto_now_add=True)
+    paidAt = models.DateTimeField(null=True, blank=True)
     paymongopayment = models.CharField(max_length=255)
     paymongostatus = models.CharField(max_length=255)
 
@@ -36,7 +36,7 @@ class orderItem(models.Model):
 
 
 class shippingAddress(models.Model):
-    paymentId = models.ForeignKey(User, on_delete=models.CASCADE)
+    paymentId = models.ForeignKey(paymentMethod, on_delete=models.CASCADE)
     fullName = models.CharField(max_length=255)
     address = models.CharField(max_length=255)
     city = models.CharField(max_length=255)

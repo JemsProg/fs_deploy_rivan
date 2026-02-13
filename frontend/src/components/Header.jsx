@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
+import { AuthContext } from "../context/AuthProvider";
 import { Link } from "react-router-dom";
+import { FaShoppingCart, FaUser } from "react-icons/fa";
 
 const Header = () => {
+  const { isAuthenticated } = useContext(AuthContext);
   return (
-    <div>
+    <div className="bg-white">
       {" "}
       <header className="w-full border-b border-gray-200">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -35,12 +38,35 @@ const Header = () => {
 
             {/* Actions */}
             <div className="flex items-center gap-3">
-              <button className="rounded-md border border-gray-300 px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
-                Register
-              </button>
-              <button className="rounded-md bg-gray-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-gray-800">
-                Sign In
-              </button>
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to="/cart"
+                    className="text-xl text-primary hover:bg-gray-800"
+                  >
+                    <FaShoppingCart />
+                  </Link>
+
+                  <Link
+                    to="/profile"
+                    className="text-xl text-primary hover:bg-gray-800"
+                  >
+                    <FaUser />
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <button className="rounded-md border border-gray-300 px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                    Register
+                  </button>
+                  <Link
+                    to="/login"
+                    className="rounded-md bg-gray-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-gray-800"
+                  >
+                    Sign In
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
         </div>

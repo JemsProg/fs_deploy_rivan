@@ -4,10 +4,10 @@ import Hero_image from "../assets/hero_image.png";
 const Hero = () => {
   return (
     // main div / parent div
-    <div className="flex flex-wrap justify-center py-12">
+    <div className="flex flex-wrap justify-center py-12 bg-white">
       {/*child 1 */}
-      <div className="max-w-lg ">
-        <h1 className="text-2xl font-bold mb-4">Sit and shop, we got you!</h1>
+      <div className="max-w-lg text-black">
+        <h1 className="text-2xl font-bold mb-4 ">Sit and shop, we got you!</h1>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
